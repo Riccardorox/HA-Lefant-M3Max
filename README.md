@@ -61,7 +61,7 @@ Il robot è abbinato a **Smart Life** (o Tuya Smart): puoi creare un progetto cl
 1. Crea un progetto su [Tuya IoT Platform](https://platform.tuya.com) e collega l'account del robot (scansione QR).
 2. Prendi **Access ID** e **Access secret** del progetto.
 3. Device ID e Local key: l'opzione **Automatico** dell'integrazione li compila **da soli** dal cloud (vedi «Configurazione»). In alternativa li ricavi con **Tuya Local** (HACS: «Rilevato» → «assistita da cloud») o con [tinytuya](https://github.com/jasonacox/tinytuya) (`python -m tinytuya wizard`).
-- **Mappa live: ✅ disponibile** (scaricata dal cloud Tuya con Access ID / secret del progetto). Dettagli in «La mappa live».
+4. **Mappa live: ✅ disponibile** (scaricata dal cloud Tuya con Access ID / secret del progetto). Dettagli in «La mappa live».
 
 ⚠️ **La local key è un segreto**: non pubblicarla, non metterla nelle foto e non condividerla.
 
@@ -168,7 +168,7 @@ The robot is paired to **Smart Life** (or Tuya Smart): you can create a cloud pr
 1. Create a project on [Tuya IoT Platform](https://platform.tuya.com) and link the robot's account (QR scan).
 2. Get the project's **Access ID** and **Access secret**.
 3. Device ID and Local key: the integration's **Automatic** option fills them in **for you** from the cloud (see "Configuration"). Alternatively get them with **Tuya Local** (HACS: "Detected" → "cloud-assisted") or with [tinytuya](https://github.com/jasonacox/tinytuya) (`python -m tinytuya wizard`).
-- **Live map: ✅ available** (downloaded from the Tuya cloud with the project's Access ID / secret). Details in "The live map".
+4. **Live map: ✅ available** (downloaded from the Tuya cloud with the project's Access ID / secret). Details in "The live map".
 
 ⚠️ **The local key is a secret**: don't publish it, don't put it in screenshots, don't share it.
 
