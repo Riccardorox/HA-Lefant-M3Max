@@ -46,12 +46,14 @@ L'IP lo trovi dal router. **Device ID e Local key** dipendono da **quale app usi
 L'app Lefant è un'app Tuya "OEM" e **non collega l'account a un progetto cloud** (niente scansione QR): la key **non** si ricava dal cloud e la **mappa live non è disponibile** (tutto il resto funziona lo stesso).
 - La key si legge **dall'app stessa** con lo strumento della community [hectorzin/Lefant-Home-Assistant-LocalTuya](https://github.com/hectorzin/Lefant-Home-Assistant-LocalTuya): un emulatore Android con l'app Lefant (dove accedi tu) e **Frida** leggono Device ID e Local key, senza spostare il robot né toccare l'abbinamento. È il metodo più tecnico, ma è quello che tiene il robot sull'app Lefant.
 - Poi configura l'integrazione in modalità **Manuale** (vedi «Configurazione»).
+- **Mappa live: ❌ non disponibile** con l'app Lefant (serve il cloud Tuya, che l'app Lefant non collega). Tutto il resto — comandi, sensori, scheda — funziona lo stesso. Per avere la mappa dovresti passare a Smart Life (caso B), ma ri-abbinando **la chiave cambia**.
 
 #### Caso B — Usi Smart Life / Tuya Smart
 Il robot è abbinato a **Smart Life** (o Tuya Smart): puoi creare un progetto cloud e avere **anche la mappa live**.
 1. Crea un progetto su [Tuya IoT Platform](https://platform.tuya.com) e collega l'account del robot (scansione QR).
 2. Prendi **Access ID** e **Access secret** del progetto.
 3. Device ID e Local key: l'opzione **Automatico** dell'integrazione li compila **da soli** dal cloud (vedi «Configurazione»). In alternativa li ricavi con **Tuya Local** (HACS: «Rilevato» → «assistita da cloud») o con [tinytuya](https://github.com/jasonacox/tinytuya) (`python -m tinytuya wizard`).
+- **Mappa live: ✅ disponibile** (scaricata dal cloud Tuya con Access ID / secret del progetto). Dettagli in «La mappa live».
 
 ⚠️ **La local key è un segreto**: non pubblicarla, non metterla nelle foto e non condividerla.
 
@@ -143,12 +145,14 @@ You get the IP from your router. **Device ID and Local key** depend on **which a
 The Lefant app is an "OEM" Tuya app and **doesn't link the account to a cloud project** (no QR scan): the key **can't** be pulled from the cloud and the **live map isn't available** (everything else still works).
 - You read the key **from the app itself** with the community tool [hectorzin/Lefant-Home-Assistant-LocalTuya](https://github.com/hectorzin/Lefant-Home-Assistant-LocalTuya): an Android emulator running the Lefant app (where you sign in) plus **Frida** read the Device ID and Local key, without moving the robot or touching the pairing. It's the more technical route, but it keeps the robot on the Lefant app.
 - Then set up the integration in **Manual** mode (see "Configuration").
+- **Live map: ❌ not available** with the Lefant app (it needs the Tuya cloud, which the Lefant app doesn't link). Everything else — commands, sensors, card — still works. To get the map you'd have to switch to Smart Life (case B), but re-pairing **changes the key**.
 
 #### Case B — You use Smart Life / Tuya Smart
 The robot is paired to **Smart Life** (or Tuya Smart): you can create a cloud project and get the **live map** too.
 1. Create a project on [Tuya IoT Platform](https://platform.tuya.com) and link the robot's account (QR scan).
 2. Get the project's **Access ID** and **Access secret**.
 3. Device ID and Local key: the integration's **Automatic** option fills them in **for you** from the cloud (see "Configuration"). Alternatively get them with **Tuya Local** (HACS: "Detected" → "cloud-assisted") or with [tinytuya](https://github.com/jasonacox/tinytuya) (`python -m tinytuya wizard`).
+- **Live map: ✅ available** (downloaded from the Tuya cloud with the project's Access ID / secret). Details in "The live map".
 
 ⚠️ **The local key is a secret**: don't publish it, don't put it in screenshots, don't share it.
 
