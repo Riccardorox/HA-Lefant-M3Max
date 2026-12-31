@@ -1,0 +1,15 @@
+Lefant for Home Assistant
+Copyright 2026 Paolo Bertinetti
+
+This product is independent. It is not made, endorsed or supported by
+Lefant, Tuya, Roborock or the Home Assistant project. Lefant, Tuya,
+Smart Life, Roborock, Home Assistant and other names are trademarks of
+their owners, used only to name the devices and software this product
+works with.
+
+---
+
+This distribution ("HALefantM3Max") is a modified version of ha-lefant.
+Changes: data points (DPS) and command map adapted for the Lefant M3 Max,
+default protocol version 3.3, Italian translation added, and minor fixes.
+The original project is ha-lefant by Paolo Bertinetti (https://github.com/Paol0B/ha-lefant).

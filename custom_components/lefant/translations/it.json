@@ -1,0 +1,169 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Robot Lefant",
+        "description": "Connessione Tuya locale al robot. ID dispositivo e chiave locale vengono dall'account Tuya/Smart Life. Il progetto cloud Tuya, facoltativo, aggiunge la mappa della pulizia.",
+        "data": {
+          "host": "Indirizzo",
+          "device_id": "ID dispositivo",
+          "local_key": "Chiave locale",
+          "protocol_version": "Versione protocollo Tuya",
+          "access_id": "Access ID cloud",
+          "access_secret": "Access Secret cloud",
+          "region": "Data center cloud"
+        },
+        "data_description": {
+          "host": "Indirizzo IP o nome dove la porta TCP 6668 del robot è raggiungibile.",
+          "access_id": "Dal progetto cloud su platform.tuya.com, con il servizio Sweeping Robot autorizzato. Lascia vuoto per il solo controllo locale."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile connettersi al robot. Controlla indirizzo, ID dispositivo, chiave locale e versione del protocollo.",
+      "cloud_failed": "Il progetto cloud Tuya ha rifiutato la richiesta. Controlla Access ID, Access Secret, data center e che l'account sia collegato."
+    },
+    "abort": {
+      "already_configured": "Questo robot è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nomi delle stanze",
+        "description": "Nomi usati per la pulizia per stanza e sulla mappa. ID delle stanze dal robot: {rooms}. Lascia un campo vuoto per usare il nome salvato sul robot."
+      }
+    }
+  },
+  "entity": {
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "closed": "Spenta",
+              "gentle": "Silenziosa",
+              "normal": "Normale",
+              "strong": "Forte",
+              "superstrong": "Massima"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "cleaning_time": { "name": "Tempo di pulizia" },
+      "cleaning_area": { "name": "Area pulita" },
+      "status": {
+        "name": "Stato",
+        "state": {
+          "standby": "In attesa",
+          "smart": "In pulizia",
+          "zone_clean": "Pulizia a zona",
+          "part_clean": "Pulizia per stanza",
+          "cleaning": "In pulizia",
+          "paused": "In pausa",
+          "goto_pos": "Verso il punto",
+          "pos_arrived": "Punto raggiunto",
+          "pos_unarrive": "Punto irraggiungibile",
+          "goto_charge": "Rientro in base",
+          "charging": "In carica",
+          "charge_done": "Carico",
+          "sleep": "In riposo",
+          "relocating": "Si sta ritrovando",
+          "relocating_recharge": "Si ritrova e rientra",
+          "recharing_paused": "Rientro in pausa",
+          "fastmaping": "Mappatura",
+          "fastmaping_paused": "Mappatura in pausa",
+          "dust_collection": "Svuotamento polvere",
+          "wash_mop": "Lavaggio mop",
+          "goto_wash": "Verso il lavaggio mop",
+          "wash_paused": "Lavaggio in pausa",
+          "drying": "Asciugatura mop",
+          "continuity_clear_charging": "In carica per riprendere",
+          "relocating_pause": "Ricerca in pausa"
+        }
+      },
+      "error": {
+        "name": "Errore",
+        "state": {
+          "none": "Nessuno",
+          "side_brush": "Spazzola laterale",
+          "main_brush": "Spazzola principale",
+          "left_wheel": "Ruota sinistra",
+          "right_wheel": "Ruota destra",
+          "dust_bin": "Contenitore polvere",
+          "cliff_sensor": "Sensore anticaduta",
+          "bumper": "Paraurti",
+          "other": "Altro"
+        }
+      },
+      "alarm_code": { "name": "Codice allarme" },
+      "last_cleaning_end": { "name": "Ultima pulizia" },
+      "last_cleaning_duration": { "name": "Durata ultima pulizia" },
+      "last_cleaning_area": { "name": "Area ultima pulizia" },
+      "main_brush_usage": { "name": "Usura spazzola principale" },
+      "side_brush_usage": { "name": "Usura spazzola laterale" },
+      "filter_usage": { "name": "Usura filtro" },
+      "mop_usage": { "name": "Usura panni mop" },
+      "dust_bag_emptyings": { "name": "Svuotamenti sacchetto polvere" }
+    },
+    "binary_sensor": {
+      "mop_attached": { "name": "Mop montato" },
+      "docked": { "name": "In base" },
+      "problem": { "name": "Problema" },
+      "base_clean_water": { "name": "Serbatoio acqua pulita" },
+      "base_dirty_water": { "name": "Serbatoio acqua sporca" },
+      "base_dust_bag": { "name": "Sacchetto polvere" }
+    },
+    "button": {
+      "reset_main_brush": { "name": "Spazzola principale sostituita" },
+      "reset_side_brush": { "name": "Spazzola laterale sostituita" },
+      "reset_filter": { "name": "Filtro sostituito" },
+      "reset_mop": { "name": "Panni mop sostituiti" },
+      "reset_dust_bag": { "name": "Sacchetto polvere sostituito" }
+    },
+    "select": {
+      "water_level": {
+        "name": "Livello acqua",
+        "state": {
+          "closed": "Spento",
+          "low": "Basso",
+          "middle": "Medio",
+          "high": "Alto"
+        }
+      }
+    },
+    "switch": {
+      "carpet_boost": { "name": "Potenziamento tappeto" },
+      "carpet_detection": { "name": "Rilevamento tappeto" },
+      "resume_after_charge": { "name": "Riprendi dopo la ricarica" }
+    },
+    "image": {
+      "map": { "name": "Mappa ultima pulizia" }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Impossibile connettersi al robot su {host}: {error}"
+    },
+    "command_failed": {
+      "message": "Comando per {entity_id} non riuscito: {error}"
+    },
+    "unknown_rooms": {
+      "message": "Stanze sconosciute {rooms}. Stanze note al robot: {known}"
+    },
+    "unknown_command": {
+      "message": "Comando sconosciuto {command}. Ammessi: clean_rooms, set_dp"
+    },
+    "unknown_fan_speed": {
+      "message": "Potenza sconosciuta {fan_speed}. Ammesse: {known}"
+    }
+  },
+  "issues": {
+    "map_changed": {
+      "title": "{name} ha una mappa nuova",
+      "description": "La mappa del robot {name} non corrisponde più a quella salvata: il robot ha rifatto la mappa, o le stanze sono state cambiate fuori da Home Assistant. Stanze, zone vietate e muri seguono la mappa nuova: controllali nella scheda e, se la scheda mostra una pianta, verifica che combaci ancora con le stanze. Ignora questo avviso quando hai finito."
+    }
+  }
+}

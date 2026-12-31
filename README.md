@@ -1,0 +1,158 @@
+# Lefant M3 Max — Home Assistant
+
+[🇮🇹 Italiano](#-italiano) · [🇬🇧 English](#-english)
+
+Integrazione **locale** per il robot aspirapolvere **Lefant M3 Max** (basato su Tuya) in Home Assistant, con una **scheda grafica in stile app** e, con il cloud Tuya, la **mappa live**.
+
+Local Home Assistant integration for the **Lefant M3 Max** (Tuya-based) robot vacuum, with an **app-style Lovelace card** and, with the Tuya cloud, the **live map**.
+
+> Fork di / Fork of **[ha-lefant](https://github.com/Paol0B/ha-lefant)** di / by Paolo Bertinetti ([@Paol0B](https://github.com/Paol0B)) — Apache 2.0.
+> Modifiche / Changes: dati (DPS) e comandi adattati al **Lefant M3 Max**, protocollo **3.3** di serie, traduzione **italiana**, piccole correzioni.
+
+---
+
+## 🇮🇹 Italiano
+
+### Cos'è
+Controlla il **Lefant M3 Max** in locale (nessun cloud obbligatorio): avvio, ritorno alla base, potenza di aspirazione, livello d'acqua, mop, pulizia a stanze/zone, batteria, stato, guasti. In più una scheda Lovelace in stile app (chiara/scura, con intestazione, batteria, comandi e, con il cloud, la mappa).
+
+### Funzioni
+- Entità `vacuum` con avvio / pausa / base / localizza / potenza.
+- Sensori: batteria, area e tempo di pulizia, stato stazione, mop, livello acqua, potenziamento tappeto, guasto.
+- Pulsanti e selettori per i comandi del robot.
+- Scheda grafica `custom:lefant-vacuum-card` (servita dall'integrazione).
+- Mappa live **solo con il cloud Tuya** (vedi sotto).
+
+### Crediti e licenza
+Questo progetto è un fork di **[ha-lefant](https://github.com/Paol0B/ha-lefant)** di Paolo Bertinetti, distribuito con licenza **Apache 2.0**. Vedi i file [`LICENSE`](LICENSE) e [`NOTICE`](NOTICE). Progetto indipendente: non è fatto, approvato o supportato da Lefant, Tuya o Home Assistant; i marchi citati appartengono ai rispettivi proprietari.
+
+### Cosa ti serve
+Tre valori del robot, **sulla tua rete locale**:
+1. **Indirizzo IP** del robot (dal router; conviene fissarlo con un IP statico/DHCP riservato).
+2. **Device ID** (ID del dispositivo Tuya).
+3. **Local key** (chiave locale Tuya).
+
+Device ID e local key si ottengono con gli strumenti Tuya noti (p.es. [tinytuya](https://github.com/jasonacox/tinytuya) con `python -m tinytuya wizard`, che richiede un progetto Tuya IoT). 
+⚠️ **La local key è un segreto**: non pubblicarla, non metterla nelle foto e non condividerla.
+
+### Installazione
+
+**Con HACS (consigliato)**
+1. HACS → menu in alto a destra → **Custom repositories**.
+2. Incolla `https://github.com/roxmodz11/HA-Lefant-M3Max`, categoria **Integration**, **Add**.
+3. Cerca **Lefant M3 Max**, installa e **riavvia** Home Assistant.
+
+**Manuale**
+1. Copia la cartella `custom_components/lefant` dentro la cartella `config/custom_components/` di Home Assistant.
+2. **Riavvia** Home Assistant.
+
+### Configurazione
+1. **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Lefant**.
+2. Compila:
+   - **Host**: l'IP del robot.
+   - **Device ID** e **Local key**.
+   - **Versione protocollo**: lascia **3.3** (predefinito per l'M3 Max); prova 3.4 o 3.5 solo se non si connette.
+   - **Regione**: la tua (es. `eu`).
+   - **Access ID / Access secret**: **solo** se vuoi la mappa dal cloud (vedi sotto); lasciali vuoti per il solo locale.
+3. Conferma: compaiono il robot e le sue entità.
+
+### La scheda grafica
+L'integrazione **serve** il file della card ma **non registra** la risorsa da sola: va aggiunta a mano una volta.
+1. **Impostazioni → Dashboard → tre puntini → Risorse → Aggiungi risorsa**
+   - URL: `/lefant_static/lefant-vacuum-card.js`
+   - Tipo: **Modulo JavaScript**
+2. In una dashboard aggiungi una card manuale:
+   ```yaml
+   type: custom:lefant-vacuum-card
+   entity: vacuum.lefant   # usa l'entità del tuo robot
+   ```
+3. Ricarica la pagina (su mobile, chiudi e riapri l'app).
+
+### La mappa live (serve il cloud Tuya)
+La mappa **non** arriva in locale: l'integrazione la scarica dal **cloud Tuya**. Per averla:
+1. Crea un progetto su **[Tuya IoT Platform](https://platform.tuya.com)** (Cloud → crea progetto, data center della tua regione) e prendi **Access ID** e **Access secret**.
+2. **Collega l'account** del robot al progetto (Devices → *Link App Account* → scansiona il QR con l'app).
+3. Inserisci Access ID / secret nella configurazione dell'integrazione.
+
+> ⚠️ **Attenzione (app di marca):** l'app ufficiale **Lefant** è un'app Tuya "OEM" e spesso **non ha la scansione del QR** né l'OAuth per collegare l'account: in quel caso la mappa **non** è ottenibile. Per avere la mappa potrebbe servire gestire il robot con l'app **Smart Life / Tuya Smart** (che ha la scansione). Senza cloud, **tutto il resto funziona** lo stesso: manca solo l'immagine della mappa.
+
+### Problemi comuni
+- **Non si connette:** controlla IP, Device ID e Local key; prova un'altra versione di protocollo (3.3/3.4/3.5); il robot e Home Assistant devono stare sulla stessa rete.
+- **La card non compare:** verifica la risorsa `/lefant_static/lefant-vacuum-card.js` (tipo Modulo) e fai un refresh forzato del browser.
+- **Mappa vuota:** servono Access ID/secret validi e l'account del robot collegato al progetto cloud (vedi sopra).
+
+---
+
+## 🇬🇧 English
+
+### What it is
+Controls the **Lefant M3 Max** locally (no cloud required): start, return to dock, suction power, water level, mop, room/zone cleaning, battery, status, faults. Plus an app-style Lovelace card (light/dark, with header, battery, controls and — with the cloud — the map).
+
+### Features
+- `vacuum` entity with start / pause / dock / locate / fan speed.
+- Sensors: battery, cleaning area and time, station status, mop, water level, carpet boost, fault.
+- Buttons and selects for robot commands.
+- `custom:lefant-vacuum-card` Lovelace card (served by the integration).
+- Live map **only with the Tuya cloud** (see below).
+
+### Credits and license
+This project is a fork of **[ha-lefant](https://github.com/Paol0B/ha-lefant)** by Paolo Bertinetti, under the **Apache 2.0** license. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Independent project: not made, endorsed or supported by Lefant, Tuya or Home Assistant; trademarks belong to their owners.
+
+### What you need
+Three values from the robot, **on your local network**:
+1. The robot's **IP address** (from your router; a static/reserved IP is recommended).
+2. The **Device ID** (Tuya device ID).
+3. The **Local key** (Tuya local key).
+
+Get the Device ID and Local key with the usual Tuya tools (e.g. [tinytuya](https://github.com/jasonacox/tinytuya) with `python -m tinytuya wizard`, which needs a Tuya IoT project).
+⚠️ **The local key is a secret**: don't publish it, don't put it in screenshots, don't share it.
+
+### Installation
+
+**With HACS (recommended)**
+1. HACS → top-right menu → **Custom repositories**.
+2. Paste `https://github.com/roxmodz11/HA-Lefant-M3Max`, category **Integration**, **Add**.
+3. Search **Lefant M3 Max**, install and **restart** Home Assistant.
+
+**Manual**
+1. Copy the `custom_components/lefant` folder into your Home Assistant `config/custom_components/` folder.
+2. **Restart** Home Assistant.
+
+### Configuration
+1. **Settings → Devices & Services → Add Integration → Lefant**.
+2. Fill in:
+   - **Host**: the robot's IP.
+   - **Device ID** and **Local key**.
+   - **Protocol version**: keep **3.3** (default for the M3 Max); try 3.4 or 3.5 only if it won't connect.
+   - **Region**: yours (e.g. `eu`).
+   - **Access ID / Access secret**: **only** if you want the cloud map (see below); leave empty for local-only.
+3. Submit: the robot and its entities appear.
+
+### The Lovelace card
+The integration **serves** the card file but **does not register** the resource on its own, so add it once:
+1. **Settings → Dashboards → three dots → Resources → Add resource**
+   - URL: `/lefant_static/lefant-vacuum-card.js`
+   - Type: **JavaScript Module**
+2. Add a manual card to a dashboard:
+   ```yaml
+   type: custom:lefant-vacuum-card
+   entity: vacuum.lefant   # use your robot's entity
+   ```
+3. Reload the page (on mobile, close and reopen the app).
+
+### The live map (needs the Tuya cloud)
+The map does **not** come over the local connection: the integration downloads it from the **Tuya cloud**. To get it:
+1. Create a project on **[Tuya IoT Platform](https://platform.tuya.com)** (Cloud → create a project, data center for your region) and get the **Access ID** and **Access secret**.
+2. **Link the robot's account** to the project (Devices → *Link App Account* → scan the QR with the app).
+3. Enter the Access ID / secret in the integration's configuration.
+
+> ⚠️ **Note (branded app):** the official **Lefant** app is an "OEM" Tuya app and often **has no QR scan** nor OAuth to link the account — in that case the map **cannot** be obtained. To get the map you may need to manage the robot with the **Smart Life / Tuya Smart** app (which has the scan). Without the cloud, **everything else still works**: only the map image is missing.
+
+### Troubleshooting
+- **Won't connect:** check IP, Device ID and Local key; try a different protocol version (3.3/3.4/3.5); the robot and Home Assistant must be on the same network.
+- **Card doesn't show:** verify the `/lefant_static/lefant-vacuum-card.js` resource (type Module) and hard-refresh the browser.
+- **Empty map:** you need valid Access ID/secret and the robot's account linked to the cloud project (see above).
+
+---
+
+<sub>Based on [ha-lefant](https://github.com/Paol0B/ha-lefant) by Paolo Bertinetti · Apache License 2.0</sub>
