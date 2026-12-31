@@ -35,6 +35,9 @@ Tre valori del robot, **sulla tua rete locale**:
 Device ID e local key si ottengono con gli strumenti Tuya noti (p.es. [tinytuya](https://github.com/jasonacox/tinytuya) con `python -m tinytuya wizard`, che richiede un progetto Tuya IoT). 
 ⚠️ **La local key è un segreto**: non pubblicarla, non metterla nelle foto e non condividerla.
 
+### Un'app sola (Lefant **o** Tuya/Smart Life) e la chiave
+Il robot resta abbinato a **una sola app**: la **Lefant** *oppure* **Smart Life / Tuya Smart**, non a tutte e due. Home Assistant lo comanda in locale **senza** buttarti fuori dall'app, quindi puoi tenere l'app e HA insieme. Ma la **local key è legata all'abbinamento attuale**: se togli e riaggiungi il robot, lo resetti, o lo **sposti da un'app all'altra** (per esempio passi dalla Lefant a Smart Life per avere la mappa), **la chiave cambia** e devi recuperare quella nuova e aggiornarla nell'integrazione. In pratica: **scegli un'app e tienila**; se la cambi, rifai la chiave.
+
 ### Installazione
 
 **Con HACS (consigliato)**
@@ -75,6 +78,8 @@ La mappa **non** arriva in locale: l'integrazione la scarica dal **cloud Tuya**.
 3. Inserisci Access ID / secret nella configurazione dell'integrazione.
 
 > ⚠️ **Attenzione (app di marca):** l'app ufficiale **Lefant** è un'app Tuya "OEM" e spesso **non ha la scansione del QR** né l'OAuth per collegare l'account: in quel caso la mappa **non** è ottenibile. Per avere la mappa potrebbe servire gestire il robot con l'app **Smart Life / Tuya Smart** (che ha la scansione). Senza cloud, **tutto il resto funziona** lo stesso: manca solo l'immagine della mappa.
+>
+> ⚠️ Spostare il robot su Smart Life lo **ri-abbina e cambia la local key** (vedi «Un'app sola e la chiave»): dopo dovrai recuperare la chiave nuova e aggiornarla nell'integrazione.
 
 ### Problemi comuni
 - **Non si connette:** controlla IP, Device ID e Local key; prova un'altra versione di protocollo (3.3/3.4/3.5); il robot e Home Assistant devono stare sulla stessa rete.
@@ -106,6 +111,9 @@ Three values from the robot, **on your local network**:
 
 Get the Device ID and Local key with the usual Tuya tools (e.g. [tinytuya](https://github.com/jasonacox/tinytuya) with `python -m tinytuya wizard`, which needs a Tuya IoT project).
 ⚠️ **The local key is a secret**: don't publish it, don't put it in screenshots, don't share it.
+
+### One app (Lefant **or** Tuya/Smart Life) and the key
+The robot stays paired to **one app only**: either **Lefant** *or* **Smart Life / Tuya Smart**, not both. Home Assistant controls it locally **without** kicking you out of the app, so you can keep the app and HA together. But the **local key is tied to the current pairing**: if you remove and re-add the robot, reset it, or **move it from one app to the other** (e.g. switch from Lefant to Smart Life to get the map), **the key changes**, and you must fetch the new key and update the integration. In short: **pick one app and stick with it**; if you switch, redo the key.
 
 ### Installation
 
@@ -147,6 +155,8 @@ The map does **not** come over the local connection: the integration downloads i
 3. Enter the Access ID / secret in the integration's configuration.
 
 > ⚠️ **Note (branded app):** the official **Lefant** app is an "OEM" Tuya app and often **has no QR scan** nor OAuth to link the account — in that case the map **cannot** be obtained. To get the map you may need to manage the robot with the **Smart Life / Tuya Smart** app (which has the scan). Without the cloud, **everything else still works**: only the map image is missing.
+>
+> ⚠️ Moving the robot to Smart Life **re-pairs it and changes the local key** (see "One app and the key"): afterwards you'll have to fetch the new key and update the integration.
 
 ### Troubleshooting
 - **Won't connect:** check IP, Device ID and Local key; try a different protocol version (3.3/3.4/3.5); the robot and Home Assistant must be on the same network.
