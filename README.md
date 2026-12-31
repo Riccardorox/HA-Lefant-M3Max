@@ -22,6 +22,14 @@ Local Home Assistant integration for the **Lefant M3 Max** (Tuya-based) robot va
 ### Cos'è
 Controlla il **Lefant M3 Max** in locale (nessun cloud obbligatorio): avvio, ritorno alla base, potenza di aspirazione, livello d'acqua, mop, pulizia a stanze/zone, batteria, stato, guasti. In più una scheda Lovelace in stile app (chiara/scura, con intestazione, batteria, comandi e, con il cloud, la mappa).
 
+### In breve: quale app usi?
+| La tua app | Come prendi la Local key | Mappa live |
+|---|---|---|
+| **Lefant** | Dall'app stessa, con emulatore Android + **Frida** (strumento della community) | ❌ No |
+| **Smart Life / Tuya Smart** | Dal **cloud Tuya**: opzione *Automatico*, oppure Tuya Local / tinytuya | ✅ Sì |
+
+Dettagli nei due casi sotto («Cosa ti serve»).
+
 ### Funzioni
 - Entità `vacuum` con avvio / pausa / base / localizza / potenza.
 - Sensori: batteria, area e tempo di pulizia, stato stazione, mop, livello acqua, potenziamento tappeto, guasto.
@@ -120,6 +128,14 @@ La mappa **non** arriva in locale: l'integrazione la scarica dal **cloud Tuya**.
 
 ### What it is
 Controls the **Lefant M3 Max** locally (no cloud required): start, return to dock, suction power, water level, mop, room/zone cleaning, battery, status, faults. Plus an app-style Lovelace card (light/dark, with header, battery, controls and — with the cloud — the map).
+
+### At a glance: which app do you use?
+| Your app | How you get the Local key | Live map |
+|---|---|---|
+| **Lefant** | From the app itself, with an Android emulator + **Frida** (community tool) | ❌ No |
+| **Smart Life / Tuya Smart** | From the **Tuya cloud**: *Automatic* option, or Tuya Local / tinytuya | ✅ Yes |
+
+Details in the two cases below ("What you need").
 
 ### Features
 - `vacuum` entity with start / pause / dock / locate / fan speed.
