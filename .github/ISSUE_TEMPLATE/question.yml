@@ -1,0 +1,14 @@
+name: Question / Domanda
+description: Ask about setup or use / Fai una domanda su configurazione o uso
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ Don't paste your local key or other secrets. / Non incollare la local key o altri segreti.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question / La tua domanda
+    validations:
+      required: true

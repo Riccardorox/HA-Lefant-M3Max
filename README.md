@@ -2,6 +2,10 @@
 
 [🇮🇹 Italiano](#-italiano) · [🇬🇧 English](#-english)
 
+[![Validate](https://github.com/roxmodz11/HA-Lefant-M3Max/actions/workflows/validate.yml/badge.svg)](https://github.com/roxmodz11/HA-Lefant-M3Max/actions/workflows/validate.yml)
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![License](https://img.shields.io/github/license/roxmodz11/HA-Lefant-M3Max.svg)](LICENSE)
+
 Integrazione **locale** per il robot aspirapolvere **Lefant M3 Max** (basato su Tuya) in Home Assistant, con una **scheda grafica in stile app** e, con il cloud Tuya, la **mappa live**.
 
 Local Home Assistant integration for the **Lefant M3 Max** (Tuya-based) robot vacuum, with an **app-style Lovelace card** and, with the Tuya cloud, the **live map**.

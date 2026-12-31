@@ -1,0 +1,36 @@
+name: Bug report / Segnalazione
+description: Report a problem with the integration or the card / Segnala un problema
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **Never paste your local key, device id, tokens or access secret.**
+        ⚠️ **Non incollare mai la tua local key, il device id, token o access secret.**
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version / Versione Home Assistant
+    validations:
+      required: true
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version / Versione integrazione
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Cosa succede?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / Cosa ti aspettavi?
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (remove secrets) / Log (togli i segreti)
+      render: shell
