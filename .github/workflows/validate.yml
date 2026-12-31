@@ -17,6 +17,9 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
+          # "brands" richiede la presenza nel repo ufficiale home-assistant/brands
+          # (PR a parte): per un'integrazione personalizzata si salta.
+          ignore: brands
 
   hassfest:
     name: Hassfest
