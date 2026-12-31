@@ -29,7 +29,7 @@ from .coordinator import LefantConfigEntry
 
 _LOGGER = logging.getLogger(__name__)
 
-USER_SCHEMA = vol.Schema(
+MANUAL_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_HOST): str,
         vol.Required(CONF_DEVICE_ID): str,
@@ -42,6 +42,16 @@ USER_SCHEMA = vol.Schema(
         vol.Required(CONF_REGION, default=DEFAULT_REGION): selector.SelectSelector(
             selector.SelectSelectorConfig(options=list(REGIONS))
         ),
+    }
+)
+
+CLOUD_SCHEMA = vol.Schema(
+    {
+        vol.Required(CONF_REGION, default=DEFAULT_REGION): selector.SelectSelector(
+            selector.SelectSelectorConfig(options=list(REGIONS))
+        ),
+        vol.Required(CONF_ACCESS_ID): str,
+        vol.Required(CONF_ACCESS_SECRET): str,
     }
 )
 
@@ -63,11 +73,79 @@ def _local_status(user_input: dict[str, Any]) -> dict[str, Any]:
 class LefantConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
+    def __init__(self) -> None:
+        self._cloud_input: dict[str, Any] = {}
+        self._cloud_devices: dict[str, dict[str, Any]] = {}
+        self._prefill: dict[str, Any] | None = None
+
     @staticmethod
     def async_get_options_flow(config_entry: LefantConfigEntry) -> "LefantOptionsFlow":
         return LefantOptionsFlow()
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        return self.async_show_menu(step_id="user", menu_options=["cloud", "manual"])
+
+    async def async_step_cloud(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Read the local key from the Tuya cloud: list the account's devices."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            cloud = TuyaCloud(
+                async_get_clientsession(self.hass),
+                user_input[CONF_REGION],
+                user_input[CONF_ACCESS_ID],
+                user_input[CONF_ACCESS_SECRET],
+            )
+            try:
+                devices = await cloud.list_devices()
+            except TuyaCloudError as err:
+                _LOGGER.debug("Cloud device list failed: %s", err)
+                errors["base"] = "cloud_failed"
+            else:
+                self._cloud_devices = {
+                    dev["id"]: dev for dev in devices if dev.get("id") and dev.get("local_key")
+                }
+                if not self._cloud_devices:
+                    errors["base"] = "no_devices"
+                else:
+                    self._cloud_input = user_input
+                    return await self.async_step_pick()
+        return self.async_show_form(
+            step_id="cloud",
+            data_schema=self.add_suggested_values_to_schema(CLOUD_SCHEMA, user_input),
+            errors=errors,
+        )
+
+    async def async_step_pick(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Pick a device from the cloud: device id and local key are filled in for you."""
+        if user_input is not None:
+            dev = self._cloud_devices[user_input[CONF_DEVICE_ID]]
+            self._prefill = {
+                CONF_DEVICE_ID: dev["id"],
+                CONF_LOCAL_KEY: dev["local_key"],
+                CONF_REGION: self._cloud_input[CONF_REGION],
+                CONF_ACCESS_ID: self._cloud_input[CONF_ACCESS_ID],
+                CONF_ACCESS_SECRET: self._cloud_input[CONF_ACCESS_SECRET],
+            }
+            return await self.async_step_manual()
+        options = [
+            selector.SelectOptionDict(
+                value=dev_id,
+                label=f"{dev.get('name') or dev.get('product_name') or dev_id} ({dev_id[-6:]})",
+            )
+            for dev_id, dev in self._cloud_devices.items()
+        ]
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_DEVICE_ID): selector.SelectSelector(
+                    selector.SelectSelectorConfig(
+                        options=options, mode=selector.SelectSelectorMode.DROPDOWN
+                    )
+                )
+            }
+        )
+        return self.async_show_form(step_id="pick", data_schema=schema)
+
+    async def async_step_manual(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
             await self.async_set_unique_id(user_input[CONF_DEVICE_ID])
@@ -93,9 +171,10 @@ class LefantConfigFlow(ConfigFlow, domain=DOMAIN):
                     title = info.get("product_name") or info.get("name") or title
             if not errors:
                 return self.async_create_entry(title=title, data=user_input)
+        suggested = user_input if user_input is not None else self._prefill
         return self.async_show_form(
-            step_id="user",
-            data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, user_input),
+            step_id="manual",
+            data_schema=self.add_suggested_values_to_schema(MANUAL_SCHEMA, suggested),
             errors=errors,
         )
 

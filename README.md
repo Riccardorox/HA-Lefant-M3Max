@@ -56,13 +56,22 @@ Il robot resta abbinato a **una sola app**: la **Lefant** *oppure* **Smart Life 
 2. **Riavvia** Home Assistant.
 
 ### Configurazione
-1. **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Lefant**.
+**Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Lefant.** Puoi scegliere tra due modi:
+
+**Automatico (dal cloud Tuya)** — più comodo: non devi trovare la chiave a mano
+1. Scegli **"Automatico — trova la chiave locale dal cloud Tuya"**.
+2. Inserisci **data center**, **Access ID** e **Access secret** del progetto cloud (vedi «La mappa live» per come crearlo e collegare l'account).
+3. Scegli il robot dall'elenco: **Device ID e Local key vengono compilati da soli**.
+4. Aggiungi l'**IP locale** del robot (serve solo quello) e conferma.
+
+**Manuale** — se preferisci inserire tu la chiave
+1. Scegli **"Manuale — inserisci la chiave locale a mano"**.
 2. Compila:
    - **Host**: l'IP del robot.
-   - **Device ID** e **Local key**.
+   - **Device ID** e **Local key** (vedi «Cosa ti serve»).
    - **Versione protocollo**: lascia **3.3** (predefinito per l'M3 Max); prova 3.4 o 3.5 solo se non si connette.
    - **Regione**: la tua (es. `eu`).
-   - **Access ID / Access secret**: **solo** se vuoi la mappa dal cloud (vedi sotto); lasciali vuoti per il solo locale.
+   - **Access ID / Access secret**: **solo** se vuoi la mappa dal cloud; lasciali vuoti per il solo locale.
 3. Conferma: compaiono il robot e le sue entità.
 
 ### La scheda grafica
@@ -133,13 +142,22 @@ The robot stays paired to **one app only**: either **Lefant** *or* **Smart Life 
 2. **Restart** Home Assistant.
 
 ### Configuration
-1. **Settings → Devices & Services → Add Integration → Lefant**.
+**Settings → Devices & Services → Add Integration → Lefant.** You can choose between two ways:
+
+**Automatic (from the Tuya cloud)** — easier: you don't have to find the key by hand
+1. Choose **"Automatic — find the local key from the Tuya cloud"**.
+2. Enter the cloud project's **data center**, **Access ID** and **Access secret** (see "The live map" for how to create it and link the account).
+3. Pick the robot from the list: **Device ID and Local key are filled in for you**.
+4. Add the robot's **local IP** (that's all that's left) and submit.
+
+**Manual** — if you prefer to enter the key yourself
+1. Choose **"Manual — enter the local key yourself"**.
 2. Fill in:
    - **Host**: the robot's IP.
-   - **Device ID** and **Local key**.
+   - **Device ID** and **Local key** (see "What you need").
    - **Protocol version**: keep **3.3** (default for the M3 Max); try 3.4 or 3.5 only if it won't connect.
    - **Region**: yours (e.g. `eu`).
-   - **Access ID / Access secret**: **only** if you want the cloud map (see below); leave empty for local-only.
+   - **Access ID / Access secret**: **only** if you want the cloud map; leave empty for local-only.
 3. Submit: the robot and its entities appear.
 
 ### The Lovelace card

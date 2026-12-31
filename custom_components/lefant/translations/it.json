@@ -3,6 +3,32 @@
     "step": {
       "user": {
         "title": "Robot Lefant",
+        "menu_options": {
+          "cloud": "Automatico \u2014 trova la chiave locale dal cloud Tuya",
+          "manual": "Manuale \u2014 inserisci la chiave locale a mano"
+        }
+      },
+      "cloud": {
+        "title": "Trova il robot dal cloud Tuya",
+        "description": "Inserisci le chiavi del tuo progetto cloud Tuya. I dispositivi dell'account Smart Life / Tuya collegato vengono elencati e la loro chiave locale viene letta per te.",
+        "data": {
+          "region": "Data center cloud",
+          "access_id": "Access ID cloud",
+          "access_secret": "Access Secret cloud"
+        },
+        "data_description": {
+          "access_id": "Dal progetto cloud su platform.tuya.com, con i servizi Sweeping Robot (e IoT Core) autorizzati e l'account collegato."
+        }
+      },
+      "pick": {
+        "title": "Scegli il robot",
+        "description": "ID dispositivo e chiave locale vengono dal cloud. Nel passo successivo aggiungi solo l'indirizzo IP locale del robot.",
+        "data": {
+          "device_id": "Robot"
+        }
+      },
+      "manual": {
+        "title": "Robot Lefant",
         "description": "Connessione Tuya locale al robot. ID dispositivo e chiave locale vengono dall'account Tuya/Smart Life. Il progetto cloud Tuya, facoltativo, aggiunge la mappa della pulizia.",
         "data": {
           "host": "Indirizzo",
@@ -21,7 +47,8 @@
     },
     "error": {
       "cannot_connect": "Impossibile connettersi al robot. Controlla indirizzo, ID dispositivo, chiave locale e versione del protocollo.",
-      "cloud_failed": "Il progetto cloud Tuya ha rifiutato la richiesta. Controlla Access ID, Access Secret, data center e che l'account sia collegato."
+      "cloud_failed": "Il progetto cloud Tuya ha rifiutato la richiesta. Controlla Access ID, Access Secret, data center e che l'account sia collegato.",
+      "no_devices": "Nessun dispositivo con chiave locale trovato nel progetto cloud. Assicurati che l'account sia collegato e che il servizio Sweeping Robot sia autorizzato."
     },
     "abort": {
       "already_configured": "Questo robot è già configurato."

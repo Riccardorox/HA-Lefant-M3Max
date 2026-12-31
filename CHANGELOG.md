@@ -2,6 +2,9 @@
 
 All notable changes are documented here. / Le modifiche importanti sono elencate qui.
 
+## v0.9.0 — 2026-12-31
+- **Automatic local key from the cloud** / **Recupero automatico della local key dal cloud.** When adding the integration you can now choose *Automatic*: enter the Tuya cloud project keys and pick the robot from the list — Device ID and Local key are filled in for you (you only add the local IP). The *Manual* path stays available.
+
 ## v0.8.5 — 2026-12-31
 First public release. / Prima versione pubblica.
 

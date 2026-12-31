@@ -3,6 +3,32 @@
     "step": {
       "user": {
         "title": "Lefant robot",
+        "menu_options": {
+          "cloud": "Automatic \u2014 find the local key from the Tuya cloud",
+          "manual": "Manual \u2014 enter the local key yourself"
+        }
+      },
+      "cloud": {
+        "title": "Find the robot from the Tuya cloud",
+        "description": "Enter your Tuya cloud project keys. The devices of the linked Smart Life / Tuya account are listed and their local key is read for you.",
+        "data": {
+          "region": "Cloud data center",
+          "access_id": "Cloud Access ID",
+          "access_secret": "Cloud Access Secret"
+        },
+        "data_description": {
+          "access_id": "From the cloud project on platform.tuya.com, with the Sweeping Robot (and IoT Core) services authorized and the app account linked."
+        }
+      },
+      "pick": {
+        "title": "Choose the robot",
+        "description": "The device ID and local key come from the cloud. In the next step you only add the robot's local IP address.",
+        "data": {
+          "device_id": "Robot"
+        }
+      },
+      "manual": {
+        "title": "Lefant robot",
         "description": "Local Tuya connection to the robot. Device ID and local key come from the Smart Life account. The optional Tuya cloud project adds the cleaning map.",
         "data": {
           "host": "Host",
@@ -21,7 +47,8 @@
     },
     "error": {
       "cannot_connect": "Cannot connect to the robot. Check host, device ID, local key and protocol version.",
-      "cloud_failed": "The Tuya cloud project rejected the request. Check Access ID, Access Secret, data center and that the Smart Life account is linked."
+      "cloud_failed": "The Tuya cloud project rejected the request. Check Access ID, Access Secret, data center and that the Smart Life account is linked.",
+      "no_devices": "No device with a local key was found in the cloud project. Make sure the app account is linked and the Sweeping Robot service is authorized."
     },
     "abort": {
       "already_configured": "This robot is already configured."

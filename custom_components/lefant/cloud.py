@@ -80,6 +80,19 @@ class TuyaCloud:
     async def device(self, device_id: str) -> dict[str, Any]:
         return await self.get(f"/v1.0/devices/{device_id}")
 
+    async def list_devices(self) -> list[dict[str, Any]]:
+        """Devices of the linked app account, each with its local key."""
+        devices: list[dict[str, Any]] = []
+        params: dict[str, Any] = {"size": 100}
+        for _ in range(20):  # safety bound on pagination
+            result = await self.get("/v1.0/iot-01/associated-users/devices", params)
+            devices.extend(result.get("devices") or [])
+            last = result.get("last_row_key")
+            if not result.get("has_more") or not last:
+                break
+            params["last_row_key"] = last
+        return devices
+
     async def shadow(self, device_id: str) -> dict[str, Any]:
         result = await self.get(f"/v2.0/cloud/thing/{device_id}/shadow/properties")
         return {str(p["dp_id"]): p["value"] for p in result.get("properties", []) if "value" in p}
