@@ -10,6 +10,8 @@ Integrazione **locale** per il robot aspirapolvere **Lefant M3 Max** (basato su 
 
 Local Home Assistant integration for the **Lefant M3 Max** (Tuya-based) robot vacuum, with an **app-style Lovelace card** and, with the Tuya cloud, the **live map**.
 
+<p align="center"><img src="images/card.png" alt="Lefant M3 Max Lovelace card" width="420"></p>
+
 > Fork di / Fork of **[ha-lefant](https://github.com/Paol0B/ha-lefant)** di / by Paolo Bertinetti ([@Paol0B](https://github.com/Paol0B)) — Apache 2.0.
 > Modifiche / Changes: dati (DPS) e comandi adattati al **Lefant M3 Max**, protocollo **3.3** di serie, traduzione **italiana**, piccole correzioni.
 
