@@ -2,9 +2,9 @@
 
 [🇮🇹 Italiano](#-italiano) · [🇬🇧 English](#-english)
 
-[![Validate](https://github.com/roxmodz11/HA-Lefant-M3Max/actions/workflows/validate.yml/badge.svg)](https://github.com/roxmodz11/HA-Lefant-M3Max/actions/workflows/validate.yml)
+[![Validate](https://github.com/Riccardorox/HA-Lefant-M3Max/actions/workflows/validate.yml/badge.svg)](https://github.com/Riccardorox/HA-Lefant-M3Max/actions/workflows/validate.yml)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
-[![License](https://img.shields.io/github/license/roxmodz11/HA-Lefant-M3Max.svg)](LICENSE)
+[![License](https://img.shields.io/github/license/Riccardorox/HA-Lefant-M3Max.svg)](LICENSE)
 
 Integrazione **locale** per il robot aspirapolvere **Lefant M3 Max** (basato su Tuya) in Home Assistant, con una **scheda grafica in stile app** e, con il cloud Tuya, la **mappa live**.
 
@@ -69,7 +69,7 @@ Il robot è abbinato a **Smart Life** (o Tuya Smart): puoi creare un progetto cl
 
 **Con HACS (consigliato)**
 1. HACS → menu in alto a destra → **Custom repositories**.
-2. Incolla `https://github.com/roxmodz11/HA-Lefant-M3Max`, categoria **Integration**, **Add**.
+2. Incolla `https://github.com/Riccardorox/HA-Lefant-M3Max`, categoria **Integration**, **Add**.
 3. Cerca **Lefant M3 Max**, installa e **riavvia** Home Assistant.
 
 **Manuale**
@@ -176,7 +176,7 @@ The robot is paired to **Smart Life** (or Tuya Smart): you can create a cloud pr
 
 **With HACS (recommended)**
 1. HACS → top-right menu → **Custom repositories**.
-2. Paste `https://github.com/roxmodz11/HA-Lefant-M3Max`, category **Integration**, **Add**.
+2. Paste `https://github.com/Riccardorox/HA-Lefant-M3Max`, category **Integration**, **Add**.
 3. Search **Lefant M3 Max**, install and **restart** Home Assistant.
 
 **Manual**
